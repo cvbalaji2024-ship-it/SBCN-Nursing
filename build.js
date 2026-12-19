@@ -370,11 +370,20 @@ ${sitemap.sort((a, b) => b.priority - a.priority).map((s) => `  <url><loc>${s.lo
     background_color: "#faf6f8", theme_color: "#80005b",
     icons: [{ src: "assets/img/logo-192.png", sizes: "192x192", type: "image/png" }, { src: "assets/img/logo-512.png", sizes: "512x512", type: "image/png" }],
   }, null, 2));
-  fs.writeFileSync(path.join(OUT, ".htaccess"), `# Apache: custom 404, compression & caching
-AddType image/avif .avif
+  // Apache / cPanel / LiteSpeed. Every optional directive sits inside <IfModule>, so a host
+  // without that module skips it instead of answering every page with "500 Internal Server Error".
+  fs.writeFileSync(path.join(OUT, ".htaccess"), `# Apache: home page, file types, custom 404, compression & caching
+DirectoryIndex index.html
+AddDefaultCharset UTF-8
+<IfModule mod_mime.c>
+  AddType image/avif .avif
+  AddType application/manifest+json .webmanifest
+</IfModule>
 ErrorDocument 404 /404.html
 <IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml application/json
+  <IfModule mod_filter.c>
+    AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml application/json
+  </IfModule>
 </IfModule>
 <IfModule mod_expires.c>
   ExpiresActive On
@@ -385,6 +394,26 @@ ErrorDocument 404 /404.html
   ExpiresByType image/webp "access plus 6 months"
   ExpiresByType image/avif "access plus 6 months"
 </IfModule>
+`);
+  // Windows IIS: it serves nothing it has no MIME type for (AVIF images, the manifest), so declare them.
+  // <remove> before <mimeMap>/<add> avoids the "duplicate entry" 500 error on servers that already have them.
+  fs.writeFileSync(path.join(OUT, "web.config"), `<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+  <system.webServer>
+    <defaultDocument enabled="true">
+      <files>
+        <remove value="index.html" />
+        <add value="index.html" />
+      </files>
+    </defaultDocument>
+    <staticContent>
+      <remove fileExtension=".avif" />
+      <mimeMap fileExtension=".avif" mimeType="image/avif" />
+      <remove fileExtension=".webmanifest" />
+      <mimeMap fileExtension=".webmanifest" mimeType="application/manifest+json" />
+    </staticContent>
+  </system.webServer>
+</configuration>
 `);
   console.log(`Done → ${path.relative(process.cwd(), OUT) || "."} (${pages.length} pages)`);
 }

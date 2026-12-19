@@ -9,7 +9,21 @@ node build.js            # generates the site into ./public
 node build.js --serve    # builds + previews at http://localhost:8080
 ```
 
-To deploy, upload the **contents of `public/`** to any web host (cPanel/Apache, Nginx, Netlify, GitHub Pages, Cloudflare Pages).
+To deploy, upload the **contents of `public/`** to any web host (cPanel/Apache, Nginx, IIS, Netlify, GitHub Pages, Cloudflare Pages).
+
+## Deploying to a server (read this if the page does not show)
+
+1. Run `node build.js`. Only the `public/` folder is the website; `src/` and `build.js` are not.
+2. Upload what is **inside** `public/`, not the folder itself, into the server's web root (`public_html/` on cPanel, `C:\inetpub\wwwroot\` on IIS, `/var/www/html/` on Nginx/Apache). `index.html` must sit directly in the web root.
+3. Include the hidden files: `.htaccess` (Apache/cPanel) and `web.config` (IIS). In FileZilla, turn on *Server → Force showing hidden files*.
+
+| What you see | Cause | Fix |
+|---|---|---|
+| File listing, "Index of /", or 403 Forbidden | `index.html` is not in the web root (you uploaded the project folder or the `public` folder itself) | Upload the *contents* of `public/` |
+| Site only works at `/public/` or `/SBCN-Nursing/public/` | Same as above | Same as above |
+| 500 Internal Server Error (Apache) | The host rejects a line in `.htaccess` | Rename `.htaccess` to test; send the server error log line |
+| Page text shows but photos are blank (IIS) | IIS does not know `.avif` | Make sure `web.config` was uploaded |
+| Old version still shows | Browser cache | Press Ctrl+F5 |
 
 ## Where to edit
 
