@@ -6,7 +6,7 @@ Static, SEO-optimised website. Plain HTML, CSS and JavaScript: no framework, no 
 
 **This folder is the website.** Upload it to any web server and it works: no Node.js, no build, no server settings.
 
-- **Site at the domain root** (e.g. `www.sbcn.ac.in`): upload the *contents* of this folder into the web root (`public_html/` on cPanel, `C:\inetpub\wwwroot\` on IIS, `/var/www/html/` on Linux).
+- **Site at the domain root** (e.g. `sribalajicollegeofnursing.org`): upload the *contents* of this folder into the web root (`public_html/` on cPanel, `C:\inetpub\wwwroot\` on IIS, `/var/www/html/` on Linux).
 - **Site in a sub-folder** (e.g. `server/SBCN-Nursing/`): upload the folder itself. All links are relative, so it works there too.
 - It also works by double-clicking `index.html`, and on GitHub Pages, Netlify or Cloudflare Pages.
 
@@ -84,7 +84,8 @@ Inside each page, the shared parts sit between markers like `<!-- partial:footer
 
 ## Before going live – checklist
 
-- [ ] Confirm the real **domain**. Pages use `https://www.sbcn.ac.in` in their canonical, Open Graph and JSON-LD tags, and in `sitemap.xml` and `robots.txt`. If the domain differs, search and replace it across the folder.
+- [x] **Domain:** `https://sribalajicollegeofnursing.org`, used in every page's canonical, Open Graph and JSON-LD tags, and in `sitemap.xml` and `robots.txt`. To change it, search and replace it across the folder.
+- [ ] Point the domain at the server, install an SSL certificate (https), and make `www.sribalajicollegeofnursing.org` redirect to `https://sribalajicollegeofnursing.org`.
 - [ ] Upload the **Academic Calendar PDF** to `assets/documents/` and add a download link on `academics.html` and `mandatory-disclosure.html`.
 - [ ] Fill every "To be updated" on `mandatory-disclosure.html` (faculty, examination results).
 - [ ] Add nursing-specific photos (skill labs, lamp-lighting ceremony, clinical postings) and the Principal's photo on `about.html`.

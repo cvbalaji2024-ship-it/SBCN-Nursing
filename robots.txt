@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /404.html
 
-Sitemap: https://www.sbcn.ac.in/sitemap.xml
+Sitemap: https://sribalajicollegeofnursing.org/sitemap.xml
