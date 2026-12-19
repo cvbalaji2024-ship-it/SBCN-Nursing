@@ -1,6 +1,3 @@
-# Old build-output folder from the previous layout (the site now lives at the top level)
-public/
-
 # Dependencies (none today, but in case any are added)
 node_modules/
 package-lock.json

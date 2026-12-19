@@ -24,8 +24,8 @@ jobs:
       - name: Collect the website files
         run: |
           mkdir _site
-          cp -r *.html *.css *.js *.xml *.txt *.webmanifest .nojekyll assets _site/
-          rm -rf _site/build-chrome.js _site/assets/originals
+          cp -r *.html *.css *.js *.xml *.txt *.webmanifest assets _site/
+          rm -f _site/build-chrome.js
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

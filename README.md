@@ -33,7 +33,6 @@ SBCN-Nursing/
 │   ├── logos/                  College and council emblems (AVIF)
 │   ├── photos/                 Campus photographs (AVIF)
 │   ├── documents/              Approval letters and other PDFs
-│   ├── originals/              Full-size originals (not used by the site)
 │   ├── logo-32/180/192/512.png Browser and phone icons
 │   └── og-image.jpg            Picture shown when a link is shared
 ├── partials/                   Shared header, news ticker and footer (see below)
@@ -43,10 +42,11 @@ SBCN-Nursing/
 ├── build-chrome.js             Copies partials/ into every page
 ├── sitemap.xml, robots.txt, site.webmanifest
 ├── .htaccess, web.config       Optional extras for Apache and IIS (404 page, caching, .avif type)
-└── .nojekyll                   Tells GitHub Pages to serve files as-is
+├── .github/workflows/pages.yml Publishes the site to GitHub Pages on every push
+└── README.md
 ```
 
-`partials/`, `build-chrome.js` and `README.md` are only for editing. They are harmless on a server, and on Apache `.htaccess` hides them from visitors.
+`partials/`, `build-chrome.js`, `.github/` and `README.md` are only for editing. They are harmless on a server, and on Apache `.htaccess` hides them from visitors.
 
 ## Editing
 
@@ -67,7 +67,7 @@ Inside each page, the shared parts sit between markers like `<!-- partial:footer
 
 ## Images and documents
 
-- Save page images as **AVIF** in `assets/photos/` (photos) or `assets/logos/` (emblems). Keep full-size originals in `assets/originals/`.
+- Save page images as **AVIF** in `assets/photos/` (photos) or `assets/logos/` (emblems). Keep full-size originals outside this folder, so they are not uploaded.
 - Exceptions, kept as PNG/JPG for compatibility: browser icons (`assets/logo-*.png`) and the social-sharing image (`assets/og-image.jpg`). WhatsApp and Facebook do not reliably show AVIF previews.
 - PDFs go in `assets/documents/`; link them from the page, e.g. `<a href="assets/documents/INC.pdf">`.
 - Free converter: https://squoosh.app (choose AVIF, quality 50-60, width up to 1800px).
