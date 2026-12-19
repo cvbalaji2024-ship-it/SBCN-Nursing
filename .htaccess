@@ -1,0 +1,29 @@
+# Optional extras for Apache / cPanel / LiteSpeed. The site works without this file.
+# Every optional directive sits inside <IfModule>, so a host without that module skips it
+# instead of answering every page with "500 Internal Server Error".
+DirectoryIndex index.html
+AddDefaultCharset UTF-8
+<IfModule mod_mime.c>
+  AddType image/avif .avif
+  AddType application/manifest+json .webmanifest
+</IfModule>
+ErrorDocument 404 /404.html
+# Editing files are uploaded with the site but need not be readable from the web.
+<IfModule mod_alias.c>
+  RedirectMatch 404 /(partials|\.github|\.git|assets/originals)(/|$)
+  RedirectMatch 404 /(build-chrome\.js|README\.md|\.gitignore)$
+</IfModule>
+<IfModule mod_deflate.c>
+  <IfModule mod_filter.c>
+    AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml application/json
+  </IfModule>
+</IfModule>
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+  ExpiresByType image/png "access plus 6 months"
+  ExpiresByType image/jpeg "access plus 6 months"
+  ExpiresByType image/webp "access plus 6 months"
+  ExpiresByType image/avif "access plus 6 months"
+</IfModule>

@@ -1,5 +1,5 @@
-# Builds the site with `node build.js` and publishes ./public to GitHub Pages
-# on every push to main (or manually from the Actions tab).
+# Publishes the project folder (which is the website, no build step) to GitHub Pages on every
+# push to main (or manually from the Actions tab). Editing-only files are left out.
 name: Deploy to GitHub Pages
 
 on:
@@ -21,14 +21,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - run: node build.js
+      - name: Collect the website files
+        run: |
+          mkdir _site
+          cp -r *.html *.css *.js *.xml *.txt *.webmanifest .nojekyll assets _site/
+          rm -rf _site/build-chrome.js _site/assets/originals
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: public
+          path: _site
 
   deploy:
     needs: build
