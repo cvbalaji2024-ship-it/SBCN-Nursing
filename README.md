@@ -2,11 +2,25 @@
 
 Static, SEO-optimised website. Plain HTML, CSS and JavaScript: no framework, no build step, no npm packages.
 
-## Deploying: upload this folder
+## Deploying
 
-**This folder is the website.** Upload it to any web server and it works: no Node.js, no build, no server settings.
+**This folder is the website.** It needs no build, no Node.js and no server settings on the server.
 
-- **Site at the domain root** (e.g. `sribalajicollegeofnursing.org`): upload the *contents* of this folder into the web root (`public_html/` on cPanel, `C:\inetpub\wwwroot\` on IIS, `/var/www/html/` on Linux).
+### Recommended: the deploy zip
+
+```bash
+node make-deploy-zip.js     # creates dist/sbcn-website-deploy.zip
+```
+
+1. Upload `dist/sbcn-website-deploy.zip` to the server (cPanel File Manager, FTP or RDP).
+2. Extract it **directly into the web root**: `public_html/` on cPanel, `C:\inetpub\wwwroot\` on IIS, `/var/www/html/` on Linux. `index.html` must end up directly inside that folder.
+3. Delete the zip from the server.
+
+The zip holds only the website files (no editing files), at its top level, with standard forward-slash paths. Do not zip the folder with Windows "Send to → Compressed folder" or PowerShell `Compress-Archive` for a Linux server: those can store paths with backslashes, which cPanel unpacks as flat files named `assets\logos\…`, and the site then shows without images or styles.
+
+### Or upload the files directly
+
+- **Site at the domain root** (`sribalajicollegeofnursing.org`): upload the *contents* of this folder into the web root.
 - **Site in a sub-folder** (e.g. `server/SBCN-Nursing/`): upload the folder itself. All links are relative, so it works there too.
 - It also works by double-clicking `index.html`, and on GitHub Pages, Netlify or Cloudflare Pages.
 
@@ -40,13 +54,14 @@ SBCN-Nursing/
 │   ├── latest.html
 │   └── footer.html
 ├── build-chrome.js             Copies partials/ into every page
+├── make-deploy-zip.js          Creates dist/sbcn-website-deploy.zip for uploading
 ├── sitemap.xml, robots.txt, site.webmanifest
 ├── .htaccess, web.config       Optional extras for Apache and IIS (404 page, caching, .avif type)
 ├── .github/workflows/pages.yml Publishes the site to GitHub Pages on every push
 └── README.md
 ```
 
-`partials/`, `build-chrome.js`, `.github/` and `README.md` are only for editing. They are harmless on a server, and on Apache `.htaccess` hides them from visitors.
+`partials/`, `build-chrome.js`, `make-deploy-zip.js`, `.github/` and `README.md` are only for editing. They are harmless on a server, and on Apache `.htaccess` hides them from visitors.
 
 ## Editing
 

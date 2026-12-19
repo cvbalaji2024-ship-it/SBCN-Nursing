@@ -10,8 +10,8 @@ AddDefaultCharset UTF-8
 ErrorDocument 404 /404.html
 # Editing files are uploaded with the site but need not be readable from the web.
 <IfModule mod_alias.c>
-  RedirectMatch 404 /(partials|\.github|\.git)(/|$)
-  RedirectMatch 404 /(build-chrome\.js|README\.md|\.gitignore)$
+  RedirectMatch 404 /(partials|dist|\.github|\.git)(/|$)
+  RedirectMatch 404 /(build-chrome\.js|make-deploy-zip\.js|README\.md|\.gitignore)$
 </IfModule>
 <IfModule mod_deflate.c>
   <IfModule mod_filter.c>

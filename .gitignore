@@ -1,3 +1,10 @@
+# Deploy packages: made by `node make-deploy-zip.js`, never committed
+dist/
+*.zip
+
+# Old build-output folder from the previous layout (in case an old copy reappears)
+public/
+
 # Dependencies (none today, but in case any are added)
 node_modules/
 package-lock.json
@@ -29,7 +36,7 @@ id_ed25519*
 *~
 
 # Claude Code local settings
-.claude/settings.local.json
+.claude/
 
 # OS files
 .DS_Store

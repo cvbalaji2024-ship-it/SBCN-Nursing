@@ -25,7 +25,7 @@ jobs:
         run: |
           mkdir _site
           cp -r *.html *.css *.js *.xml *.txt *.webmanifest assets _site/
-          rm -f _site/build-chrome.js
+          rm -f _site/build-chrome.js _site/make-deploy-zip.js
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
