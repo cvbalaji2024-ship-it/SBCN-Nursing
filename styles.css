@@ -135,12 +135,14 @@ li { margin-bottom: .35em; }
 
 /* ---------- Home hero ---------- */
 .hero { position: relative; background: var(--plum-deep) center / cover no-repeat; color: #fff; }
-.hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(63,0,45,.88) 0%, rgba(92,0,65,.62) 55%, rgba(128,0,91,.2) 100%); }
+/* No colour tint over the photo: a neutral shade only behind the text on the left, fading to fully clear by the middle. */
+.hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.62) 0%, rgba(0,0,0,.42) 32%, rgba(0,0,0,0) 52%); }
+.hero h1, .hero p, .hero__tag { text-shadow: 0 1px 3px rgba(0,0,0,.55), 0 2px 14px rgba(0,0,0,.35); }
 .hero .wrap { position: relative; display: grid; grid-template-columns: 1fr 360px; gap: 56px; align-items: center; padding-top: 88px; padding-bottom: 88px; }
 .hero .wrap > * { min-width: 0; }
 .hero__tag { display: inline-block; font-size: .85rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--magenta-light); border-bottom: 1px solid rgba(247,179,217,.55); padding-bottom: 4px; margin-bottom: 20px; }
 .hero h1 { color: #fff; font-size: clamp(2.1rem, 4.6vw, 3.4rem); max-width: 640px; }
-.hero p { font-size: 1.15rem; color: #efe4ea; max-width: 560px; margin-bottom: 30px; }
+.hero p { font-size: 1.15rem; color: #fff; max-width: 560px; margin-bottom: 30px; }
 .hero__credit { position: absolute; left: 24px; bottom: 10px; font-size: .75rem; color: rgba(255,255,255,.6); font-style: italic; }
 
 /* ---------- Quick links ---------- */
@@ -363,6 +365,8 @@ tbody th { font-weight: 600; color: var(--ink); width: 32%; }
   .sub a:hover { background: none; color: #fff; }
   .mainnav__apply a { height: 50px; }
   .hero .wrap { grid-template-columns: 1fr; padding-top: 60px; padding-bottom: 60px; }
+  /* On narrow screens the text spans the whole photo, so a light even shade keeps it readable. */
+  .hero::before { background: linear-gradient(180deg, rgba(0,0,0,.5) 0%, rgba(0,0,0,.35) 100%); }
   .cols, .cols--wide, .cols--narrow { grid-template-columns: 1fr; gap: 36px; }
   .quick .wrap, .facts, .recog, .blocks--4 { grid-template-columns: 1fr 1fr; }
   .quick a:nth-child(2n) { border-right: 1px solid var(--rule); }
